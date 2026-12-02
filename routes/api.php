@@ -11,17 +11,16 @@ use App\Http\Controllers\Api\DashboardController;
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('v1')->group(function () {
-    // Rute API Modul E-2 (Pure Read-Only Aggregator)
+Route::prefix('v1')->middleware('api.exec.auth')->group(function () {    // Rute API Modul E-2 (Pure Read-Only Aggregator)
     // 1. Ringkasan Eksekutif & Net Cash Flow
     Route::get('/dashboard/aggregated-summary', [DashboardController::class, 'aggregatedSummary']);
-    
+
     // 2. Trend Arus Kas Bulanan
     Route::get('/cashflow/monthly', [DashboardController::class, 'monthlyTrend']);
-    
+
     // 3. Detail Profitabilitas Proyek Drill-Down
     Route::get('/cashflow/project/{projectId}', [DashboardController::class, 'projectDetail']);
-    
+
     // 4. Indikator Kesehatan Finansial
     Route::get('/dashboard/financial-indicators', [DashboardController::class, 'financialIndicators']);
 });

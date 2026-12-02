@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'check.executive' => \App\Http\Middleware\CheckExecutiveRole::class,
+            'api.exec.auth' => \App\Http\Middleware\VerifyExecutiveApiToken::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

@@ -7,7 +7,7 @@ use Tests\TestCase;
 class DashboardApiTest extends TestCase
 {
     /** @test */
-    public function it_returns_unauthorized_if_token_is_missing()
+    public function test_it_returns_unauthorized_if_token_is_missing()
     {
         $response = $this->getJson('/api/v1/dashboard/aggregated-summary');
 
@@ -19,7 +19,7 @@ class DashboardApiTest extends TestCase
     }
 
     /** @test */
-    public function it_returns_unauthorized_if_token_is_invalid()
+    public function test_it_returns_unauthorized_if_token_is_invalid()
     {
         $response = $this->withHeader('Authorization', 'Bearer invalid-token')
                          ->getJson('/api/v1/dashboard/aggregated-summary');
@@ -33,9 +33,9 @@ class DashboardApiTest extends TestCase
     }
 
     /** @test */
-    public function it_can_fetch_aggregated_summary_successfully()
+    public function test_it_can_fetch_aggregated_summary_successfully()
     {
-        // Catatan: Saat uji coba live, pastikan token ini valid di server F-1 
+        // Catatan: Saat uji coba live, pastikan token ini valid di server F-1
         $response = $this->withHeader('Authorization', 'Bearer secret-token-valid')
                          ->getJson('/api/v1/dashboard/aggregated-summary');
 
@@ -60,7 +60,7 @@ class DashboardApiTest extends TestCase
     }
 
     /** @test */
-    public function it_validates_monthly_trend_query_parameters()
+    public function test_it_validates_monthly_trend_query_parameters()
     {
         $response = $this->withHeader('Authorization', 'Bearer secret-token-valid')
                          ->getJson('/api/v1/cashflow/monthly?year=salah');
