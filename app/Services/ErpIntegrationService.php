@@ -74,7 +74,7 @@ class ErpIntegrationService
     {
         $projectId = $projectId ?? "01924b1e-7f32-7a81-9b12-45e8a1234567";
         $baseUrl = env('D1_SERVICE_URL', 'http://localhost:3000/api/v1');
-        
+
         try {
             $response = Http::withToken($this->token)
                 ->timeout(2)
@@ -83,7 +83,7 @@ class ErpIntegrationService
             if ($response->successful()) {
                 return $response->json('data') ?? $response->json();
             }
-            
+
             Log::warning("D-1 Live Server mengembalikan status non-success: " . $response->status());
         } catch (\Exception $e) {
             Log::warning("Gagal koneksi ke D-1 Live Server, beralih ke Mock. Error: " . $e->getMessage());
@@ -114,7 +114,7 @@ class ErpIntegrationService
         $baseUrl = env('D1_SERVICE_URL', 'http://localhost:3000/api/v1');
 
         $queryParams = array_merge([
-            'limit' => 100 
+            'limit' => 100
         ], $params);
 
         try {
@@ -134,46 +134,46 @@ class ErpIntegrationService
         }
 
         // FALLBACK: Mock Daftar Proyek D-1
-        return [
-            [
-                "projectId" => "01924b1e-7f32-7a81-9b12-45e8a1234567",
-                "canonicalCode" => "202601",
-                "projectName" => "Modernisasi Gedung Operasional",
-                "clientId" => "CL-001",
-                "clientName" => "PT Cakra Infrastruktur",
-                "amEmployeeId" => "01929b4a-6e2a-7b3f-8c71-0ab4e3d9f2a1",
-                "amName" => "Fikri Lazuardi Fadilla (AM)",
-                "pmEmployeeId" => "01929b4a-5f10-7a22-9d44-3c8f1b2e7a90",
-                "pmName" => "Sandy Walsh",
-                "startDate" => "2026-03-01",
-                "targetEndDate" => "2026-08-31",
-                "documentsComplete" => true,
-                "poReceived" => true,
-                "status" => "REGISTERED",
-                "active" => true,
-                "createdAt" => "2026-02-15T08:30:00+07:00",
-                "updatedAt" => "2026-02-18T10:00:00+07:00"
-            ],
-            [
-                "projectId" => "prj-demo-002",
-                "canonicalCode" => "202602",
-                "projectName" => "Pengembangan Infrastruktur Jaringan Cloud",
-                "clientId" => "CL-002",
-                "clientName" => "Kementerian Kominfo",
-                "amEmployeeId" => "01929b4a-6e2a-7b3f-8c71-0ab4e3d9f2a2",
-                "amName" => "Rina Melati",
-                "pmEmployeeId" => "01929b4a-5f10-7a22-9d44-3c8f1b2e7a91",
-                "pmName" => "Budi Santoso",
-                "startDate" => "2026-04-01",
-                "targetEndDate" => "2026-10-31",
-                "documentsComplete" => false,
-                "poReceived" => false,
-                "status" => "DRAFT",
-                "active" => false,
-                "createdAt" => "2026-03-01T08:30:00+07:00",
-                "updatedAt" => "2026-03-01T08:30:00+07:00"
-            ]
-        ];
+        // return [
+        //     [
+        //         "projectId" => "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        //         "canonicalCode" => "202601",
+        //         "projectName" => "Modernisasi Gedung Operasional",
+        //         "clientId" => "CL-001",
+        //         "clientName" => "PT Cakra Infrastruktur",
+        //         "amEmployeeId" => "01929b4a-6e2a-7b3f-8c71-0ab4e3d9f2a1",
+        //         "amName" => "Fikri Lazuardi Fadilla (AM)",
+        //         "pmEmployeeId" => "01929b4a-5f10-7a22-9d44-3c8f1b2e7a90",
+        //         "pmName" => "Sandy Walsh",
+        //         "startDate" => "2026-03-01",
+        //         "targetEndDate" => "2026-08-31",
+        //         "documentsComplete" => true,
+        //         "poReceived" => true,
+        //         "status" => "REGISTERED",
+        //         "active" => true,
+        //         "createdAt" => "2026-02-15T08:30:00+07:00",
+        //         "updatedAt" => "2026-02-18T10:00:00+07:00"
+        //     ],
+        //     [
+        //         "projectId" => "prj-demo-002",
+        //         "canonicalCode" => "202602",
+        //         "projectName" => "Pengembangan Infrastruktur Jaringan Cloud",
+        //         "clientId" => "CL-002",
+        //         "clientName" => "Kementerian Kominfo",
+        //         "amEmployeeId" => "01929b4a-6e2a-7b3f-8c71-0ab4e3d9f2a2",
+        //         "amName" => "Rina Melati",
+        //         "pmEmployeeId" => "01929b4a-5f10-7a22-9d44-3c8f1b2e7a91",
+        //         "pmName" => "Budi Santoso",
+        //         "startDate" => "2026-04-01",
+        //         "targetEndDate" => "2026-10-31",
+        //         "documentsComplete" => false,
+        //         "poReceived" => false,
+        //         "status" => "DRAFT",
+        //         "active" => false,
+        //         "createdAt" => "2026-03-01T08:30:00+07:00",
+        //         "updatedAt" => "2026-03-01T08:30:00+07:00"
+        //     ]
+        // ];
     }
 
     // 2. Modul D-2 (Kontrak & Termin)
@@ -199,30 +199,30 @@ class ErpIntegrationService
         }
 
         // FALLBACK: Mock Data D-2
-        return [
-            [
-                "terminId" => "trm-demo-001",
-                "terminNumber" => 1,
-                "terminValue" => "100000000.00",
-                "dueDate" => "2026-10-15",
-                "status" => "SIAP_DITAGIH",
-                "contractId" => "ktr-demo-001",
-                "contractNumber" => "KTR/2026/001",
-                "projectId" => $projectId ?? "01924b1e-7f32-7a81-9b12-45e8a1234567",
-                "poStatus" => "PO_ADA"
-            ],
-            [
-                "terminId" => "trm-demo-002",
-                "terminNumber" => 2,
-                "terminValue" => "150000000.00",
-                "dueDate" => "2026-12-15",
-                "status" => "SIAP_DITAGIH",
-                "contractId" => "ktr-demo-001",
-                "contractNumber" => "KTR/2026/001",
-                "projectId" => $projectId ?? "01924b1e-7f32-7a81-9b12-45e8a1234567",
-                "poStatus" => "PO_ADA"
-            ]
-        ];
+        // return [
+        //     [
+        //         "terminId" => "trm-demo-001",
+        //         "terminNumber" => 1,
+        //         "terminValue" => "100000000.00",
+        //         "dueDate" => "2026-10-15",
+        //         "status" => "SIAP_DITAGIH",
+        //         "contractId" => "ktr-demo-001",
+        //         "contractNumber" => "KTR/2026/001",
+        //         "projectId" => $projectId ?? "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        //         "poStatus" => "PO_ADA"
+        //     ],
+        //     [
+        //         "terminId" => "trm-demo-002",
+        //         "terminNumber" => 2,
+        //         "terminValue" => "150000000.00",
+        //         "dueDate" => "2026-12-15",
+        //         "status" => "SIAP_DITAGIH",
+        //         "contractId" => "ktr-demo-001",
+        //         "contractNumber" => "KTR/2026/001",
+        //         "projectId" => $projectId ?? "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        //         "poStatus" => "PO_ADA"
+        //     ]
+        // ];
     }
 
     // 3. Modul E-1 (Pajak)
@@ -230,7 +230,7 @@ class ErpIntegrationService
     {
         // JANGAN GUNAKAN localhost! Gunakan 127.0.0.1 secara eksplisit
         $baseUrl = env('E1_SERVICE_URL', 'http://127.0.0.1:8087');
-        $token = $this->token;        
+        $token = $this->token;
 
         try {
             $response = Http::withToken($token)
@@ -257,7 +257,7 @@ class ErpIntegrationService
             if ($response->status() === 401) {
                 // Hapus sesi token yang kedaluwarsa
                 session()->forget(['token', 'roleCode']);
-                
+
                 // Alihkan paksa ke halaman login dengan pesan
                 // (Atau lempar pengecualian khusus untuk ditangkap middleware)
                 redirect()->route('login')->with('error', 'Sesi Anda telah kedaluwarsa. Silakan login kembali.')->send();

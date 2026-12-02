@@ -2,7 +2,11 @@ openapi: 3.0.3
 info:
   title: API Modul E-2 - Executive Financial Aggregator
   version: 1.0.0
-  description: Kontrak API read-only untuk agregasi dasbor keuangan eksekutif, tren arus kas bulanan, profitabilitas proyek, dan indikator kesehatan finansial dari sistem hulu ERP.
+  description: >-
+    Kontrak API read-only untuk agregasi dasbor keuangan eksekutif, tren arus kas bulanan,
+    profitabilitas proyek, dan indikator kesehatan finansial dari sistem hulu ERP.
+    Akses endpoint terproteksi dibatasi hanya untuk role eksekutif: CEO, COO, dan CFO
+    (role di luar daftar tersebut ditolak dengan HTTP 403).
 servers:
   - url: http://localhost:8000/api/v1
     description: Server Lokal Pengembangan
@@ -11,10 +15,14 @@ components:
     BearerAuth:
       type: http
       scheme: bearer
-      description: Masukkan token akses eksekutif (Gunakan invalid-token untuk simulasi 403)
+      bearerFormat: JWT
+      description: >-
+        Masukkan Bearer token dari autentikasi F-1. Role yang diizinkan: CEO, COO, CFO.
+        Token kosong/tidak valid mengembalikan 401 (ERR-AUTH-401); token valid dengan role
+        non-eksekutif (atau token uji invalid-token sesuai skenario) mengembalikan 403 (ERR-AUTH-403).
   responses:
     UnauthorizedError:
-      description: Token akses tidak valid atau kedaluwarsa.
+      description: Token akses tidak ada, tidak valid, atau kedaluwarsa.
       content:
         application/json:
           schema:
@@ -30,7 +38,7 @@ components:
                 type: string
                 example: "Token akses tidak valid atau kedaluwarsa."
     ForbiddenError:
-      description: Akun pengguna tidak memiliki hak akses tingkat eksekutif.
+      description: Akun pengguna tidak memiliki hak akses tingkat eksekutif (bukan CEO, COO, atau CFO).
       content:
         application/json:
           schema:
@@ -69,6 +77,7 @@ paths:
   /dashboard/aggregated-summary:
     get:
       summary: Ringkasan Eksekutif & Net Cash Flow
+      description: Hanya dapat diakses oleh role CEO, COO, dan CFO melalui BearerAuth.
       operationId: getAggregatedSummary
       parameters:
         - name: taxPeriod
@@ -118,6 +127,7 @@ paths:
   /cashflow/monthly:
     get:
       summary: Cash Flow Summary & Monthly Trend
+      description: Hanya dapat diakses oleh role CEO, COO, dan CFO melalui BearerAuth.
       operationId: getMonthlyTrend
       parameters:
         - name: year
@@ -171,6 +181,7 @@ paths:
   /cashflow/project/{projectId}:
     get:
       summary: Project Profitability Drill-Down
+      description: Hanya dapat diakses oleh role CEO, COO, dan CFO melalui BearerAuth.
       operationId: getProjectDetail
       parameters:
         - name: projectId
@@ -226,6 +237,7 @@ paths:
   /dashboard/financial-indicators:
     get:
       summary: Financial Indicators & Health Status
+      description: Hanya dapat diakses oleh role CEO, COO, dan CFO melalui BearerAuth.
       operationId: getFinancialIndicators
       responses:
         '200':

@@ -36,11 +36,11 @@ class AuthController extends Controller
                 $name = $data['account']['name'] ?? 'Pengguna';
 
                 // Validasi hak akses khusus Modul E-2
-                $allowedRoles = ['CEO', 'COO', 'CFO', 'ADMIN', 'KEPALA_FINANCE']; 
+                $allowedRoles = ['CEO', 'COO', 'CFO'];
 
                 if ($roleCode && !in_array($roleCode, $allowedRoles)) {
                     // Panggil view forbidden-access dengan benar dan berikan status 403
-                    return view('auth.forbidden-access'); 
+                    return response()->view('auth.forbidden-access', [], 403);
                 }
 
                 session([

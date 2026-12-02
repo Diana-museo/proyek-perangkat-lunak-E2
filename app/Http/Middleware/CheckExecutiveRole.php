@@ -19,9 +19,9 @@ class CheckExecutiveRole
 
         // Ambil role langsung dari session yang disimpan saat login sukses
         $userRole = strtoupper(session('userRole') ?? '');
-        
+
         // Daftar role yang diizinkan mengakses E-2 (Eksekutif)
-        $allowedRoles = ['CEO', 'COO', 'CFO', 'KEPALA_FINANCE'];
+        $allowedRoles = ['CEO', 'COO', 'CFO'];
 
         if (!in_array($userRole, $allowedRoles)) {
             return response()->view('auth.forbidden-access', [], 403);
